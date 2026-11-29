@@ -1,0 +1,186 @@
+.levels .book-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #5543a8;
+  background: #f1edff;
+  border-color: #d7cff5;
+}
+.book-one {
+  margin-top: 20px;
+  scroll-margin: 18px;
+}
+.book-one h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.book-one header p,
+.book-tip,
+.book-source {
+  color: var(--sub);
+  line-height: 1.6;
+}
+.book-one header p {
+  margin: 0.4rem 0 1rem;
+}
+.book-columns {
+  display: grid;
+  grid-template-columns: minmax(155px, 24%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+#book-songs {
+  display: grid;
+  gap: 4px;
+  max-height: min(65vh, 680px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 3px 8px 3px 2px;
+}
+#book-songs button {
+  text-align: left;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.94rem;
+  line-height: 1.35;
+  padding: 9px 10px;
+  cursor: pointer;
+}
+#book-songs button:hover {
+  background: #f4f1fc;
+}
+#book-songs button[aria-current='true'] {
+  background: #ece6ff;
+  color: #4c369d;
+  font-weight: 750;
+  box-shadow: inset 3px 0 #7859c4;
+}
+#book-reader {
+  min-width: 0;
+  border-left: 1px solid var(--border);
+  padding-left: 18px;
+}
+#book-reader h3 {
+  font-size: 1.22rem;
+  margin: 2px 0;
+}
+.book-english {
+  font-size: 0.91rem;
+  color: var(--sub);
+  margin: 3px 0 0.8rem;
+}
+.book-parts,
+.book-actions {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.65rem 0;
+}
+.book-parts button,
+.book-actions a {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--deep);
+  font: inherit;
+  font-size: 0.88rem;
+  padding: 7px 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.book-parts button[aria-pressed='true'] {
+  background: var(--deep);
+  color: white;
+  border-color: var(--deep);
+}
+.book-tip {
+  font-size: 0.95rem;
+  margin: 0.7rem 0;
+}
+.book-frame {
+  display: block;
+  border: 1px solid var(--border);
+  background: #f7f6fc;
+  border-radius: 10px;
+  width: 100%;
+  height: 455px;
+}
+.book-frame.video {
+  height: auto;
+  aspect-ratio: 16/9;
+}
+.book-frame.pdf {
+  height: 560px;
+}
+.book-source {
+  font-size: 0.8rem;
+  margin: 0.4rem 0;
+}
+.book-reader-lesson {
+  border: 1px solid #e5def6;
+  border-radius: 12px;
+  background: #fcfaff;
+  margin: 0.8rem 0;
+  padding: 10px 12px;
+}
+.book-reader-lesson summary {
+  cursor: pointer;
+  color: var(--deep);
+  font-weight: 700;
+}
+.book-reader-lesson svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 180px;
+}
+.book-reader-lesson button {
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  background: white;
+  color: var(--deep);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.book-reader-lesson button[aria-pressed='true'] {
+  color: white;
+  background: var(--deep);
+}
+.book-reader-lesson p {
+  font-size: 0.91rem;
+  line-height: 1.5;
+  margin: 0.55rem 0 0.1rem;
+}
+@media (max-width: 700px) {
+  .book-columns {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #book-songs {
+    display: flex;
+    max-height: none;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding: 4px 0 9px;
+  }
+  #book-songs button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  #book-reader {
+    padding: 0;
+    border-left: 0;
+  }
+  .book-frame {
+    height: 390px;
+  }
+  .book-frame.pdf {
+    height: 435px;
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1788724461367,
+      "tag": "0000_player_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1788724487680,
+      "tag": "0001_ranking_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1788725182410,
+      "tag": "0002_secure_profiles_and_avatars",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1788725861474,
+      "tag": "0003_pin_lockout",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1788731280884,
+      "tag": "0004_military_senator_kelly",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1789336809562,
+      "tag": "0005_overrated_carmella_unuscione",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1792773085391,
+      "tag": "0006_typical_wallow",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1793565528545,
+      "tag": "0007_freezing_meteorite",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1793565860029,
+      "tag": "0008_worthless_mole_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1795893839137,
+      "tag": "0009_skill_items",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+CREATE INDEX `idx_lesson_results_ranking` ON `lesson_results` (`lesson_index`,`best_accuracy`,`best_elapsed_ms`);

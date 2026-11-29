@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ff">
+<title>小提琴演奏家 · Ian’s Learning Park</title>
+<style>
+:root{--ink:#23213e;--sub:#77758e;--lav:#7866d7;--deep:#5243aa;--pale:#f0ecff;--border:#e5e1f2;--green:#20856c;--red:#d05464;--bg:#f7f6fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 0%,#eee9ff 0%,transparent 34%),radial-gradient(circle at 96% 92%,#eaf9f2 0%,transparent 30%),var(--bg)}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #b29aff;outline-offset:2px}
+.app{max-width:940px;margin:auto;padding:30px 22px 42px}.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}.logo{width:58px;height:58px;display:grid;place-items:center;border-radius:19px;background:linear-gradient(145deg,#8574e3,#584ab8);box-shadow:0 12px 24px #7763cb33;font-size:29px}.brand h1{font-size:27px;letter-spacing:-.7px;margin:0 0 3px}.brand p{margin:0;color:var(--sub);font-size:14px}
+.levels{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}.level{padding:11px 17px;border:1px solid var(--border);border-radius:13px;background:white;color:#625d78;font-weight:700;font-size:14px;box-shadow:0 2px 7px #23213e06}.level.active{background:var(--deep);color:white;border-color:var(--deep)}.level:disabled{opacity:.55;cursor:not-allowed}
+.main{background:white;border:1px solid #eae7f3;border-radius:24px;box-shadow:0 15px 50px #56507c12;padding:24px}.status{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.eyebrow{color:#777391;font-size:13px;font-weight:650;letter-spacing:.5px}.status h2{font-size:21px;margin:6px 0 0}.metrics{display:flex;gap:10px}.metric{background:#f8f7fd;border-radius:12px;padding:10px 13px;min-width:85px;text-align:center}.metric b{display:block;font-size:22px;line-height:1.15}.metric small{font-size:11px;color:var(--sub)}
+.progress{height:9px;border-radius:20px;background:#eeebf8;overflow:hidden;margin:22px 0 20px}.progress i{display:block;background:linear-gradient(90deg,#7e6be2,#a497ee);height:100%;width:0%;border-radius:20px;transition:width .3s}
+.practice{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:25px;align-items:start}
+.score-board{background:linear-gradient(135deg,#fcfbff 4%,#f8f6ff 100%);border:1px solid #efecf8;border-radius:20px;padding:14px 16px 19px;text-align:center}.score-board .topline{font-size:13px;color:#77738f;display:flex;justify-content:space-between;align-items:center;padding:4px 4px 0}.staffwrap{margin:1px 0 0;width:100%;aspect-ratio:540/270;max-height:276px}.staffwrap svg{display:block;width:100%;height:100%}.note-question{font-size:19px;font-weight:800;margin:1px 0 2px}.note-sub{font-size:12px;color:#817c94}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:15px}.voice-controls{margin-top:13px;display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between}.voice-toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#625d78;cursor:pointer;line-height:1.45}.voice-toggle input{accent-color:#7866d7;width:17px;height:17px;flex:none}.voice-again{font-size:13px;min-height:38px}.voice-again:disabled{opacity:.48;cursor:not-allowed}.voice-tip{font-size:12px;color:#827c96;line-height:1.5;margin-top:9px}.tool{border:1px solid #e5e1ef;background:white;color:#666080;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:650}.tool:hover{border-color:#aea1e0;background:#faf9ff}
+.quiz{padding:2px 0}.quiz-heading{font-size:16px;font-weight:850;margin:4px 0 5px}.quiz-desc{color:var(--sub);font-size:13px;margin:0 0 15px;min-height:34px;line-height:1.55}.answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ans{min-width:0;min-height:66px;border:1.5px solid #e4dff3;border-radius:15px;background:#f9f7ff;color:var(--deep);font-weight:800;font-size:27px;transition:transform .08s,background .12s;position:relative}.ans:active{transform:scale(.96)}.ans:hover:not(:disabled){background:#f0ebff;border-color:#c8bef1}.ans:disabled{cursor:default}.ans.right{background:#e1f6ed;border-color:#71c7a3;color:#137c5c}.ans.wrong{background:#fff0f1;border-color:#e7a0a6;color:#bd4355}.ans.dim{opacity:.55}.ans{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 3px}.ans .answer-number{font-size:27px;line-height:1.1}.ans .answer-solfege{font-size:14px;line-height:1.2;font-weight:700}
+.feedback{min-height:81px;margin-top:17px;padding:13px 14px;background:#f7f6fc;border-radius:14px;font-size:14px;line-height:1.5;display:flex;flex-direction:column;justify-content:center}.feedback strong{font-size:16px}.feedback.good{background:#eaf8f0;color:#186f53}.feedback.bad{background:#fff2f3;color:#a63e50}.feedback.hint{background:#f0ecff;color:#5243a0}
+.next{width:100%;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(90deg,#7866d7,#6251c1);color:white;font-size:16px;font-weight:800;padding:15px;min-height:53px;box-shadow:0 5px 12px #7562d12c}.next:disabled{background:#e0dbea;color:#a9a1b8;box-shadow:none;cursor:default}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#86809d;font-size:13px;margin-top:18px}.bottom button{border:0;background:transparent;color:#6f5ac5;font-weight:700;padding:4px 0}.guide{display:flex;gap:13px;margin-top:19px;flex-wrap:wrap}.tip{flex:1 1 200px;min-width:0;background:#fff;border:1px solid #e9e6f2;border-radius:17px;padding:17px 19px}.tip b{font-size:14px}.tip p{margin:7px 0 0;font-size:13px;color:var(--sub);line-height:1.7}.tip code{font-family:inherit;font-size:15px;letter-spacing:.4px;font-weight:800;color:#5b4ab5}
+.confetti{animation:pop .28s both}@keyframes pop{0%{transform:scale(.93)}65%{transform:scale(1.03)}100%{transform:scale(1)}}
+@media(max-width:700px){.app{padding:19px 12px 28px}.brand{margin-bottom:17px;gap:11px}.brand h1{font-size:22px}.brand p{font-size:12px}.logo{height:47px;width:47px;border-radius:15px;font-size:24px}.levels{gap:7px;margin-bottom:12px}.level{padding:10px 12px;font-size:12px}.main{padding:16px 13px;border-radius:19px}.status h2{font-size:18px}.metrics{gap:5px}.metric{min-width:63px;padding:8px 7px}.metric b{font-size:19px}.metric small{font-size:10px}.progress{margin:16px 0}.practice{grid-template-columns:1fr;gap:16px}.score-board{padding:9px 11px 15px}.staffwrap{max-height:none}.quiz{padding:0}.quiz-desc{min-height:0;margin-bottom:12px}.answers{gap:8px}.ans{min-height:60px;border-radius:13px;font-size:25px}.feedback{margin-top:12px;min-height:66px}.tools{margin-top:11px}.guide{gap:9px;margin-top:12px}.tip{padding:12px 15px}.bottom{align-items:flex-start}.bottom p{line-height:1.5}}
+@media(max-width:450px){.voice-controls{align-items:flex-start;flex-direction:column}.voice-again{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.learning-nav{display:flex;gap:16px;align-items:center;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:#1d2445;color:white;min-height:58px;flex-wrap:wrap}.learning-nav a{padding:10px 14px;border:1px solid #a7b0d677;border-radius:12px;color:white;text-decoration:none;font-size:14px;font-weight:700}.learning-nav a:focus-visible{outline:3px solid #b29aff;outline-offset:2px}.learning-nav strong{font-size:16px}
+
+.note-memory{width:100%;margin-top:12px;border-collapse:collapse;table-layout:fixed;text-align:center}.note-memory th{width:32px;text-align:left;font-size:11px;color:var(--sub);font-weight:600}.note-memory td{padding:7px 1px;font-size:13px;line-height:1.3;font-weight:650;white-space:nowrap}.note-memory tr:first-child td{font-size:16px;font-weight:800;color:var(--deep);background:var(--pale)}.note-memory tr+tr{border-top:1px solid var(--border)}.note-memory tr:last-child td{color:var(--sub);font-size:12px}
+</style>
+<link rel="stylesheet" href="/violin/fingering.css">
+<link rel="stylesheet" href="/violin/book-one.css">
+
+<link rel="stylesheet" href="/locale/site.css">
+<script type="module" src="/locale/site.js"></script>
+</head>
+<body hidden><div data-language-host translate="no"></div><nav class="learning-nav" aria-label="学习导航"><a href="/?topic=violin">小提琴技能树</a><small data-save-status aria-live="polite"></small><strong>🎻 小提琴演奏家</strong></nav><div class="app">
+<header class="brand"><div class="logo" aria-hidden="true">🎻</div><div><h1>音符小探险 <span style="font-size:18px">♪</span></h1><p>小提琴识谱训练 · 每天 5 分钟，轻松记住音符</p></div></header>
+<div id="legacy-notes" hidden style="background:white;padding:12px;border-radius:12px;margin-bottom:12px"><span id="legacy-caption"></span> <button type="button" class="level" id="legacy-import">这些是我的错音，加入复习</button></div>
+<nav class="levels" aria-label="练习关卡">
+<button class="level active" data-level="open">🎻 四根空弦</button>
+<button class="level" data-level="staff">🎼 五线谱</button>
+<button class="level" data-level="first">🌟 第一把位</button>
+<a class="level book-link" href="#suzuki-1">♫ 铃木第一册</a>
+<a class="level finger-link" href="#finger-lab">🎯 音符找手指</a>
+<button class="level" data-level="review">🔁 错题复习 <span id="mistakesCount">0</span></button>
+</nav>
+<main class="main"><div class="status"><div><div class="eyebrow" id="level-eyebrow">第 1 关 · 入门</div><h2 id="levelTitle">认识四根空弦</h2></div><div class="metrics"><div class="metric"><b id="score">0/10</b><small>本轮答对</small></div><div class="metric"><b id="streak">0 🔥</b><small>连续答对</small></div></div></div>
+<div class="progress" role="progressbar" aria-label="本轮进度" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressOuter"><i id="progress"></i></div>
+<div class="practice"><section class="score-board"><div class="topline"><span>𝄞 高音谱号</span><span id="round">第 1 / 10 题</span></div><div class="staffwrap" id="staff" aria-label="五线谱音符图"></div><div class="note-question">这是哪个音？</div><div class="note-sub">看音符的位置，选出它的唱名</div><div class="tools"><button class="tool" id="listen" type="button">♫ 听音高</button><button class="tool" id="hint" type="button">💡 给我提示</button><button class="tool" id="showFingering" type="button">🎯 看这个音的指位</button></div><p class="voice-tip">1 Do · 2 Re · 3 Mi · 4 Fa · 5 Sol · 6 La · 7 Si<br>唱名看屏幕 · 答题后听柔和琴音 🎶</p></section>
+<section class="quiz"><h3 class="quiz-heading" id="prompt">选出正确的唱名</h3><p class="quiz-desc" id="description">先记住小提琴的四根空弦：Sol、Re、La、Mi（5、2、6、3）。</p><div class="answers" id="answers" aria-label="答案选项"></div><div id="feedback" class="feedback" aria-live="polite">✨ 准备好了吗？观察五线谱，点一个答案吧！</div><div class="voice-controls"><label class="voice-toggle"><input type="checkbox" id="autoTone" checked> 答题后自动播放柔和琴音</label><button class="tool voice-again" type="button" id="replayTone" disabled>♫ 再听琴音</button></div><button id="next" class="next" disabled>答完后进入下一题 →</button></section></div>
+<div class="bottom"><span id="stats">做错不要紧，错题会在后面再出现 🌱</span><button id="reset" title="重新开始本轮">↻ 重新开始</button></div></main>
+<section class="main finger-lab" id="finger-lab" aria-labelledby="finger-title">
+<div class="finger-heading"><div><div class="eyebrow">第一把位 · 看谱找到手指</div><h2 id="finger-title">点一个音，看看怎么拉 🎯</h2></div><button class="tool" id="finger-listen" type="button">♫ 再听这个音</button></div>
+<p class="finger-intro">先选一根弦，再点五线谱上的音符。下面会告诉你：<strong>哪根弦 → 哪个手指 → 按在哪里</strong>。</p>
+<div class="finger-strings" role="group" aria-label="选择练习的琴弦"><button class="finger-string" type="button" data-string="G" aria-pressed="false">第四弦 Sol / G</button><button class="finger-string" type="button" data-string="D" aria-pressed="true">第三弦 Re / D</button><button class="finger-string" type="button" data-string="A" aria-pressed="false">第二弦 La / A</button><button class="finger-string" type="button" data-string="E" aria-pressed="false">第一弦 Mi / E</button></div>
+<div class="finger-scroll" tabindex="0" role="group" aria-label="可点击的五线谱音符，窄屏可左右滑动"><div class="finger-score" id="finger-score"></div></div><p class="finger-scroll-tip">↔ 左右滑动五线谱，可以看到这一根弦的全部音符。</p>
+<div class="finger-output"><div class="finger-summary"><div class="finger-result" aria-live="polite" aria-atomic="true"><strong id="finger-result-title"></strong><p id="finger-result-detail"></p></div>
+<div class="finger-actions"><p class="finger-alternative" id="finger-alternative"></p></div></div><div class="finger-diagram"><div class="finger-board-label"><span>指板俯视示意 · 紫色圆点就是按弦位置</span><span>0 空弦 · 1 食指 · 2 中指 · 3 无名指 · 4 小指</span></div>
+<svg class="finger-board" id="finger-board" role="img" aria-label="第一把位的琴弦与手指位置"></svg>
+</div></div>
+<p class="finger-footnote">这里按 Do = C 对照唱名；1–7 用来记唱名，0–4 用来记手指，不能直接对应。指板是示意图，请结合老师标注的指法与听音调整。</p>
+</section>
+<section class="main book-one" id="suzuki-1" aria-labelledby="book-heading">
+<header><h2 id="book-heading">铃木第一册</h2><p>选一首曲子看谱。遇到升号，可以打开《小星星》的调号讲解。</p></header>
+<div class="book-columns"><nav id="book-songs" aria-label="第一册曲目"></nav><article id="book-reader" aria-label="当前曲谱"></article></div>
+</section>
+<section class="guide"><article class="tip"><b>🟣 五条线，从下往上</b><table class="note-memory" aria-label="五条线的音名、唱名和数字对照"><tbody><tr><th scope="row">音名</th><td>E</td><td>G</td><td>B</td><td>D</td><td>F</td></tr><tr><th scope="row">唱名</th><td>Mi</td><td>Sol</td><td>Si</td><td>Re</td><td>Fa</td></tr><tr><th scope="row">数字</th><td>3</td><td>5</td><td>7</td><td>2</td><td>4</td></tr></tbody></table></article><article class="tip"><b>🟢 四个间，从下往上</b><table class="note-memory" aria-label="四个间的音名、唱名和数字对照"><tbody><tr><th scope="row">音名</th><td>F</td><td>A</td><td>C</td><td>E</td></tr><tr><th scope="row">唱名</th><td>Fa</td><td>La</td><td>Do</td><td>Mi</td></tr><tr><th scope="row">数字</th><td>4</td><td>6</td><td>1</td><td>3</td></tr></tbody></table></article><article class="tip"><b>🎻 小提琴四根空弦</b><p><code>Sol Re La Mi（5 2 6 3）</code><span>（从低音到高音）</span></p></article></section>
+</div>
+<script type="module">
+import {enterGame,record} from "/world/progress.js";
+const profileState=await enterGame();
+if(profileState){
+ document.body.hidden=false;
+(function(){
+'use strict';
+const N={
+G3:{step:-5,midi:55,name:'G',sol:'Sol',string:'G 弦',finger:0},A3:{step:-4,midi:57,name:'A',sol:'La',string:'G 弦',finger:1},B3:{step:-3,midi:59,name:'B',sol:'Si',string:'G 弦',finger:2},Cs4:{step:-2,midi:61,name:'C♯',sol:'升 Do',string:'G 弦',finger:3},D4:{step:-1,midi:62,name:'D',sol:'Re',string:'D 弦',finger:0},E4:{step:0,midi:64,name:'E',sol:'Mi',string:'D 弦',finger:1},F4:{step:1,midi:65,name:'F',sol:'Fa',string:'D 弦',finger:2},Fs4:{step:1,midi:66,name:'F♯',sol:'升 Fa',string:'D 弦',finger:2},G4:{step:2,midi:67,name:'G',sol:'Sol',string:'D 弦',finger:3},A4:{step:3,midi:69,name:'A',sol:'La',string:'A 弦',finger:0},B4:{step:4,midi:71,name:'B',sol:'Si',string:'A 弦',finger:1},C5:{step:5,midi:72,name:'C',sol:'Do',string:'A 弦',finger:2},Cs5:{step:5,midi:73,name:'C♯',sol:'升 Do',string:'A 弦',finger:2},D5:{step:6,midi:74,name:'D',sol:'Re',string:'A 弦',finger:3},E5:{step:7,midi:76,name:'E',sol:'Mi',string:'E 弦',finger:0},F5:{step:8,midi:77,name:'F',sol:'Fa',string:'E 弦',finger:1},Fs5:{step:8,midi:78,name:'F♯',sol:'升 Fa',string:'E 弦',finger:1},G5:{step:9,midi:79,name:'G',sol:'Sol',string:'E 弦',finger:2},A5:{step:10,midi:81,name:'A',sol:'La',string:'E 弦',finger:3}
+};
+N.C4={step:-2,midi:60,name:'C',sol:'Do',string:'G 弦',finger:3};
+N.B5={step:11,midi:83,name:'B',sol:'Si',string:'E 弦',finger:4};
+const LEVELS={
+open:{eyebrow:'第 1 关 · 入门',title:'认识四根空弦',desc:'先记住小提琴的四根空弦：Sol、Re、La、Mi（5、2、6、3）。',notes:['G3','D4','A4','E5'],choices:['G','D','A','E']},
+staff:{eyebrow:'第 2 关 · 基础',title:'五线谱上的音',desc:'线上的音名 E G B D F，对应 Mi Sol Si Re Fa；间里的音名 F A C E，对应 Fa La Do Mi。',notes:['E4','F4','G4','A4','B4','C5','D5','E5','F5'],choices:['C','D','E','F','G','A','B']},
+first:{eyebrow:'第 3 关 · 小提琴',title:'第一把位挑战',desc:'从第四弦到第一弦，认识空弦和按弦音。♯ 表示升高半音。',notes:['G3','A3','B3','Cs4','D4','E4','Fs4','G4','A4','B4','Cs5','D5','E5','Fs5','G5','A5'],choices:['C♯','D','E','F♯','G','A','B']},
+review:{eyebrow:'专项 · 巩固',title:'错题再练习',desc:'专门复习之前答错的音，每答对一次会减少一张错题卡。',notes:[],choices:[]}
+};
+const $=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll('[data-level]')];
+// 固定调唱名仅用于屏幕显示；琴音按音符的 MIDI 音高播放。
+const SOLFEGE={C:{number:'1',latin:'Do',zh:'哆'},D:{number:'2',latin:'Re',zh:'来'},E:{number:'3',latin:'Mi',zh:'咪'},F:{number:'4',latin:'Fa',zh:'发'},G:{number:'5',latin:'Sol',zh:'嗦'},A:{number:'6',latin:'La',zh:'拉'},B:{number:'7',latin:'Si',zh:'西'}};
+const STRING_LABELS={'G 弦':'第四弦（Sol 弦）','D 弦':'第三弦（Re 弦）','A 弦':'第二弦（La 弦）','E 弦':'第一弦（Mi 弦）'};
+function solfegeName(name){const s=SOLFEGE[name[0]],sharp=name.includes('♯');return {number:(sharp?'♯':'')+s.number,latin:(sharp?'升 ':'')+s.latin,spoken:(sharp?'升':'')+s.zh,label:(sharp?'升 ':'')+s.latin+'（'+(sharp?'♯':'')+s.number+'）'};}
+let autoToneEnabled=true;
+try{autoToneEnabled=localStorage.getItem('violin-auto-tone-v1')!=='off';}catch(e){}
+$('autoTone').checked=autoToneEnabled;
+let saved={wrong:{},total:0,correct:0};
+const noteHistory=profileState.items.filter(r=>r.branch.startsWith('violin.') && r.branch!=='violin.fingers').sort((a,b)=>a.stamp.localeCompare(b.stamp));
+for(const r of noteHistory){if(r.review)saved.wrong[r.item]=1;else delete saved.wrong[r.item];}
+let level='open',round=0,right=0,streak=0,now=null,answered=false,previous=null,delay=[],hintShown=false,sessionDone=false;
+function mistakeCount(){return Object.keys(saved.wrong).filter(k=>saved.wrong[k]>0&&N[k]).length;}
+function updateTabs(){buttons.forEach(b=>b.classList.toggle('active',b.dataset.level===level));$('mistakesCount').textContent=mistakeCount();}
+function updateHeader(){const L=LEVELS[level];$('level-eyebrow').textContent=L.eyebrow;$('levelTitle').textContent=L.title;$('description').textContent=L.desc;$('score').textContent=`${right}/10`;$('streak').textContent=`${streak} 🔥`;$('round').textContent=`第 ${Math.min(round+(answered?0:1),10)} / 10 题`;$('progress').style.width=`${round*10}%`;$('progressOuter').setAttribute('aria-valuenow',round);}
+function available(){return level==='review'?Object.keys(saved.wrong).filter(k=>saved.wrong[k]>0&&N[k]):LEVELS[level].notes;}
+function nextNote(){stopSound();$('replayTone').disabled=true;const avail=available();if(!avail.length){now=null;drawEmpty();return;}const due=delay.filter(d=>d.round<=round&&avail.includes(d.key));let key;if(due.length){key=due[0].key;delay.splice(delay.indexOf(due[0]),1);}else{let pool=avail.filter(k=>k!==previous);if(!pool.length)pool=avail;key=pool[Math.floor(Math.random()*pool.length)];}previous=key;now=key;answered=false;hintShown=false;renderNote();renderAnswers();$('feedback').className='feedback';$('feedback').textContent='✨ 仔细观察音符的位置，选出正确的唱名！';$('next').disabled=true;$('next').textContent='答完后进入下一题 →';$('hint').disabled=false;updateHeader();}
+function renderNote(){const n=N[now],y=182-n.step*12,lines=[86,110,134,158,182];let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 270" role="img" aria-label="高音谱号上一个随机音符">`;
+svg+=`<rect x="1" y="1" width="538" height="268" rx="13" fill="transparent"/>`;
+lines.forEach(yy=>svg+=`<line x1="48" y1="${yy}" x2="501" y2="${yy}" stroke="#46405b" stroke-width="2.4"/>`);
+svg+=`<text x="59" y="210" style="font-family:'Noto Music','Apple Symbols','Segoe UI Symbol','FreeSerif',serif" font-size="152" fill="#5c4cb3">𝄞</text>`;
+for(let s=-2;s>=n.step;s-=2){let yy=182-s*12;if(n.step<0)svg+=`<line x1="286" y1="${yy}" x2="371" y2="${yy}" stroke="#46405b" stroke-width="2.7"/>`;}
+for(let s=10;s<=n.step;s+=2){let yy=182-s*12;if(n.step>8)svg+=`<line x1="286" y1="${yy}" x2="371" y2="${yy}" stroke="#46405b" stroke-width="2.7"/>`;}
+if(n.name.includes('♯'))svg+=`<text x="269" y="${y+10}" font-family="Arial, sans-serif" font-size="43" font-weight="500" fill="#5142a4">♯</text>`;
+svg+=`<ellipse cx="330" cy="${y}" rx="20" ry="12.2" transform="rotate(-19 330 ${y})" fill="#302b48"/>`;
+const up=n.step<=4;
+if(up)svg+=`<line x1="348" y1="${y-5}" x2="348" y2="${y-76}" stroke="#302b48" stroke-width="3.3" stroke-linecap="round"/>`;
+else svg+=`<line x1="312" y1="${y+4}" x2="312" y2="${y+75}" stroke="#302b48" stroke-width="3.3" stroke-linecap="round"/>`;
+svg+='</svg>';$('staff').innerHTML=svg;
+}
+function drawEmpty(){ $('replayTone').disabled=true;$('staff').innerHTML='<div style="display:grid;place-items:center;min-height:190px;font-size:45px">🏆</div>';$('feedback').className='feedback hint';$('feedback').textContent='现在还没有错题。先去其他关卡挑战吧！';$('answers').innerHTML='';$('next').disabled=true;$('next').textContent='先练习其他关卡';}
+function choices(){if(level!=='review')return LEVELS[level].choices;const names=new Set([...available().map(k=>N[k].name),'C','D','E','F','G','A','B']);return ['C','C♯','D','E','F','F♯','G','A','B'].filter(name=>names.has(name));}
+function renderAnswers(){const ch=choices();$('answers').innerHTML='';ch.forEach(name=>{const info=solfegeName(name),b=document.createElement('button');b.className='ans';b.type='button';b.setAttribute('aria-label',info.label);b.innerHTML=`<span class="answer-number">${info.number}</span><span class="answer-solfege">${info.latin}</span>`;b.dataset.answer=name;b.onclick=()=>submit(name);$('answers').appendChild(b);});}
+function solfegeInfo(k){return solfegeName(N[k].name);}
+function explanation(k){const n=N[k],string=STRING_LABELS[n.string],loc=level==='staff'?'':(n.finger===0?` · ${string}空弦`:` · ${string} ${n.finger} 指`);return `唱名 ${solfegeInfo(k).label}${loc}`;}
+function submit(choice){if(answered||!now||sessionDone)return;answered=true;const n=N[now],correct=choice===n.name;round++;saved.total++;record("violin."+level,now,correct?"solve":"miss");
+if(autoToneEnabled)playAnswer(now);
+if(correct){right++;streak++;saved.correct++;if(saved.wrong[now]>0){saved.wrong[now]--;if(saved.wrong[now]===0)delete saved.wrong[now];}$('feedback').className='feedback good confetti';$('feedback').innerHTML=`<strong>🎉 答对啦！${solfegeInfo(now).label}！</strong><span>${explanation(now)}。真棒，继续保持！</span>`;}
+else{streak=0;saved.wrong[now]=1;if(level!=='review'&&round<8)delay.push({key:now,round:round+2});$('feedback').className='feedback bad';$('feedback').innerHTML=`<strong>再记一次：正确答案是 ${solfegeInfo(now).label}</strong><span>${explanation(now)}。没关系，后面还会练到它。</span>`;}
+[...$('answers').children].forEach(b=>{b.disabled=true;if(b.dataset.answer===n.name)b.classList.add('right');else if(b.dataset.answer===choice)b.classList.add('wrong');else b.classList.add('dim');});$('next').disabled=false;$('hint').disabled=true;$('replayTone').disabled=false;
+if(round===10){$('next').textContent='查看本轮成绩 🏁';}else{$('next').textContent='下一题 →';}updateHeader();updateTabs();}
+function endRound(){sessionDone=true;$('progress').style.width='100%';$('progressOuter').setAttribute('aria-valuenow',10);$('feedback').className='feedback good confetti';$('feedback').innerHTML=`<strong>🏆 这一轮完成了！答对 ${right} / 10 题</strong><span>${right>=9?'太厉害了，音符小达人！':right>=6?'进步很好，继续练几轮会更熟练！':'再练一轮，把容易混淆的音记牢。'} ${mistakeCount()?`目前有 ${mistakeCount()} 个音可以复习。`:''}</span>`;$('next').disabled=false;$('next').textContent='再来一轮 ↻';}
+function changeLevel(l){if(l==='review'&&!mistakeCount()){ $('feedback').className='feedback hint';$('feedback').textContent='目前没有错题哦！先在其他关卡答几题，错题会自动保存在这里。';return;}level=l;start();}
+function start(){stopSound();round=right=streak=0;now=previous=null;answered=false;sessionDone=false;delay=[];updateTabs();nextNote();}
+function hint(){if(!now||answered)return;const n=N[now],s=n.step;let pos='';if(s>=0&&s<=8){pos=s%2===0?`从下往上第 ${s/2+1} 条线`:`从下往上第 ${(s+1)/2} 个间`;}else if(s<0)pos='在五线谱下方，注意加线';else pos='在五线谱上方，注意加线';const mnemonic=s>=0&&s<=8?(s%2===0?'线上的对照：E G B D F ↔ Mi Sol Si Re Fa（3 5 7 2 4）':'间里的对照：F A C E ↔ Fa La Do Mi（4 6 1 3）'):'空弦口诀：Sol Re La Mi（5 2 6 3）（从低到高）';$('feedback').className='feedback hint';$('feedback').innerHTML=`<strong>💡 小提示</strong><span>${pos}。${mnemonic}${n.name.includes('♯')?'；升号 ♯ 表示升高半音。':''}</span>`;}
+let activeTone=null;
+function audioEngine(){
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio)return null;
+    const ac=window.__violinAudio||(window.__violinAudio=new Audio());
+    if(ac.state==='suspended')ac.resume().catch(()=>{});
+    return ac;
+  }catch(e){return null;}
+}
+function stopSound(){
+  if(!activeTone)return;
+  const tone=activeTone;
+  activeTone=null;
+  const time=tone.context.currentTime;
+  // Retain the current envelope level before the short release to avoid clicks.
+  const level=tone.gain.gain.value;
+  if(typeof tone.gain.gain.cancelAndHoldAtTime==='function'){tone.gain.gain.cancelAndHoldAtTime(time);}
+  else{tone.gain.gain.cancelScheduledValues(time);tone.gain.gain.setValueAtTime(level,time);}
+  tone.gain.gain.setTargetAtTime(0,time,.012);
+  tone.oscillators.forEach(osc=>{try{osc.stop(time+.055);}catch(e){}});
+}
+function sound(key=now){
+  if(!key||!N[key])return;
+  const ac=audioEngine();
+  if(!ac)return;
+  stopSound();
+  try{
+    const start=ac.currentTime+.012,duration=1.65;
+    const frequency=440*Math.pow(2,(N[key].midi-69)/12);
+    const master=ac.createGain(),filter=ac.createBiquadFilter();
+    filter.type='lowpass';
+    filter.frequency.setValueAtTime(Math.min(2600,frequency*4),start);
+    filter.Q.value=.5;
+    master.gain.setValueAtTime(0,start);
+    master.gain.linearRampToValueAtTime(.15,start+.065);
+    master.gain.exponentialRampToValueAtTime(.105,start+.4);
+    master.gain.exponentialRampToValueAtTime(.0001,start+duration);
+    filter.connect(master);master.connect(ac.destination);
+    const tone={context:ac,gain:master,oscillators:[]};
+    activeTone=tone;
+    // Soft piano-like harmonics: upper partials decay earlier than the fundamental.
+    [1,.20,.085,.035,.013,.005].forEach((amplitude,i)=>{
+      const osc=ac.createOscillator(),partial=ac.createGain();
+      osc.type='sine';osc.frequency.setValueAtTime(frequency*(i+1),start);
+      partial.gain.setValueAtTime(amplitude,start);
+      partial.gain.exponentialRampToValueAtTime(.0001,start+duration/(1+i*.2));
+      osc.connect(partial);partial.connect(filter);
+      tone.oscillators.push(osc);
+      osc.onended=()=>{
+        osc.disconnect();partial.disconnect();
+        if(i===0){master.disconnect();filter.disconnect();if(activeTone===tone)activeTone=null;}
+      };
+      osc.start(start);osc.stop(start+duration+.025);
+    });
+  }catch(e){stopSound();}
+}
+function playAnswer(key){sound(key);}
+
+$('autoTone').addEventListener('change',e=>{
+  autoToneEnabled=e.target.checked;
+  try{localStorage.setItem('violin-auto-tone-v1',autoToneEnabled?'on':'off');}catch(err){}
+  if(!autoToneEnabled)stopSound();
+});
+$('replayTone').addEventListener('click',()=>{if(answered&&now)playAnswer(now);});
+window.addEventListener('pagehide',stopSound);
+window.addEventListener('message',e=>{
+  if(e.data==='pause-violin-audio')stopSound();
+});
+window.addEventListener('violin-fingering-tone',e=>{if(N[e.detail])sound(e.detail);});
+$('showFingering').addEventListener('click',()=>{if(now)window.dispatchEvent(new CustomEvent('violin-show-fingering',{detail:now}));});
+buttons.forEach(b=>b.addEventListener('click',()=>changeLevel(b.dataset.level)));
+$('next').addEventListener('click',()=>{if(sessionDone){start();return;}if(!answered)return;if(round>=10)endRound();else nextNote();});
+$('hint').addEventListener('click',hint);$('listen').addEventListener('click',()=>sound(now));$('reset').addEventListener('click',start);
+document.addEventListener('keydown',e=>{if(e.target.closest('#finger-lab, #suzuki-1'))return;if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Enter'&&answered){$('next').click();return;}if(!answered&&/^[1-7]$/.test(e.key)){const candidates=[...$('answers').children].filter(b=>SOLFEGE[b.dataset.answer[0]].number===e.key);const el=candidates.length===1?candidates[0]:candidates.find(b=>b.dataset.answer.includes('♯')===e.shiftKey);if(el){e.preventDefault();el.click();}}});
+try {
+  const legacy=JSON.parse(localStorage.getItem('violin-notes-v1')||'{}');
+  const ownerKey='ian-violin-legacy-owner';
+  const wrong=Object.keys(legacy.wrong||{}).filter(k=>N[k] && legacy.wrong[k]>0);
+  if(wrong.length && !localStorage.getItem(ownerKey)){
+    $('legacy-notes').hidden=false;
+    $('legacy-caption').textContent='这台设备上有 '+wrong.length+' 个旧错音。';
+    $('legacy-import').onclick=()=>{
+      if(!localStorage.getItem(ownerKey)){
+        for(const key of wrong){saved.wrong[key]=1;record('violin.review',key,'miss')}
+        localStorage.setItem(ownerKey,profileState.profile.id);
+        updateTabs();
+      }
+      $('legacy-notes').hidden=true;
+    };
+  }
+}catch{}
+const requested=new URLSearchParams(location.search).get('level');
+if(['open','staff','first'].includes(requested))level=requested;
+if(requested==='review'&&mistakeCount())level='review';
+start();
+})();
+await import('/violin/fingering.js');
+await import('/violin/book-one.js');
+if(location.hash==='#finger-lab')document.getElementById('finger-lab').scrollIntoView();
+}
+</script>
+</body>
+</html>
